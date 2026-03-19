@@ -37,10 +37,13 @@ apiClient.interceptors.response.use(
 // Servicio de API
 export const apiService = {
   /**
-   * Guarda una nueva encuesta
+   * Guarda una nueva encuesta y genera interpretación vía OpenAI
+   * Timeout extendido a 150s para dar tiempo al modelo de IA
    */
   async saveSurvey(data: UserAnswers): Promise<SaveResponse> {
-    const response = await apiClient.post<SaveResponse>('/api/tesis/save', data);
+    const response = await apiClient.post<SaveResponse>('/api/tesis/save', data, {
+      timeout: 150000,
+    });
     return response.data;
   },
 

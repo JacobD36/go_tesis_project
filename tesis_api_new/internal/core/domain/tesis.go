@@ -35,19 +35,21 @@ type QuestionData struct {
 
 // Tesis es la entidad de dominio que representa un cuestionario completo
 type Tesis struct {
-	ID        primitive.ObjectID `bson:"_id,omitempty" json:"uid"`
-	User      UserData           `bson:"user" json:"user"`
-	Data      []QuestionData     `bson:"data" json:"data"`
-	CreatedAt time.Time          `bson:"createdAt" json:"createdAt"`
+	ID             primitive.ObjectID `bson:"_id,omitempty" json:"uid"`
+	User           UserData           `bson:"user" json:"user"`
+	Data           []QuestionData     `bson:"data" json:"data"`
+	Interpretation string             `bson:"interpretation,omitempty" json:"interpretation,omitempty"`
+	CreatedAt      time.Time          `bson:"createdAt" json:"createdAt"`
 }
 
 // NewTesis crea una nueva instancia de Tesis con valores por defecto
 func NewTesis(user UserData, data []QuestionData) *Tesis {
 	return &Tesis{
-		ID:        primitive.NewObjectID(),
-		User:      user,
-		Data:      data,
-		CreatedAt: time.Now(),
+		ID:             primitive.NewObjectID(),
+		User:           user,
+		Data:           data,
+		Interpretation: "", // Se llenará después con la interpretación de IA
+		CreatedAt:      time.Now(),
 	}
 }
 
@@ -72,4 +74,9 @@ func (t *Tesis) Validate() error {
 func (t *Tesis) UpdateEmail(email string, auth bool) {
 	t.User.Email = email
 	t.User.Auth = auth
+}
+
+// SetInterpretation establece la interpretación del test
+func (t *Tesis) SetInterpretation(interpretation string) {
+	t.Interpretation = interpretation
 }

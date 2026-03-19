@@ -140,10 +140,11 @@ func (h *TesisHandler) ExportCSV(c *gin.Context) {
 // mapTesisToResponse convierte una tesis de dominio a respuesta
 func (h *TesisHandler) mapTesisToResponse(tesis *domain.Tesis) TesisResponse {
 	return TesisResponse{
-		UID:       tesis.ID.Hex(),
-		User:      tesis.User,
-		Data:      tesis.Data,
-		CreatedAt: tesis.CreatedAt.Format(time.RFC3339),
+		UID:            tesis.ID.Hex(),
+		User:           tesis.User,
+		Data:           tesis.Data,
+		Interpretation: tesis.Interpretation,
+		CreatedAt:      tesis.CreatedAt.Format(time.RFC3339),
 	}
 }
 

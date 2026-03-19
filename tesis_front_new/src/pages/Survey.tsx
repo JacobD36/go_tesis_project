@@ -94,7 +94,12 @@ export default function Survey() {
           payload.data = finalAnswers;
           const response = await apiService.saveSurvey(payload);
           console.log('✅ Encuesta guardada:', response.uid);
-          navigate('/complete', { state: { surveyId: response.uid } });
+          navigate('/complete', { 
+            state: { 
+              surveyId: response.uid,
+              interpretation: response.interpretation 
+            } 
+          });
         }
       } catch (error) {
         console.error('❌ Error al guardar:', error);
@@ -112,7 +117,7 @@ export default function Survey() {
   if (isSubmitting) {
     return (
       <div className="card">
-        <Loading message="Guardando tu encuesta..." />
+        <Loading message="Analizando tus respuestas y generando tu perfil caracterológico... Esto puede tardar unos segundos." />
       </div>
     );
   }

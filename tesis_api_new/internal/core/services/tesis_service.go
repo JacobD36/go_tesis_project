@@ -5,17 +5,20 @@ import (
 
 	"tesis_api/internal/core/domain"
 	"tesis_api/internal/core/ports/repositories"
+	"tesis_api/internal/core/ports/services"
 )
 
 // TesisService maneja la lógica de aplicación para las tesis
 type TesisService struct {
-	repository repositories.TesisRepository
+	repository            repositories.TesisRepository
+	interpretationService services.InterpretationService
 }
 
 // NewTesisService crea una nueva instancia de TesisService
-func NewTesisService(repository repositories.TesisRepository) *TesisService {
+func NewTesisService(repository repositories.TesisRepository, interpretationService services.InterpretationService) *TesisService {
 	return &TesisService{
-		repository: repository,
+		repository:            repository,
+		interpretationService: interpretationService,
 	}
 }
 
@@ -27,6 +30,20 @@ func (s *TesisService) CreateTesis(ctx context.Context, user domain.UserData, da
 	if err := tesis.Validate(); err != nil {
 		return nil, err
 	}
+
+	// Generar interpretación con IA (si el servicio está disponible)
+	if s.interpretationService != nil {
+		interpretation, err := s.interpretationService.InterpretCaracterologico(ctx, data)
+		if err != nil {
+			// Log el error pero no falla el guardado
+			// En producción, usar un logger apropiado
+			// logger.Warn("No se pudo generar interpretación", "error", err)
+		} else {
+			tesis.SetInterpretation(interpretation)
+		}
+	}
+
+	// G
 
 	// Guardar en el repositorio
 	if err := s.repository.Save(ctx, tesis); err != nil {
