@@ -9,9 +9,12 @@ import (
 
 // Config contiene la configuración de la aplicación
 type Config struct {
-	Port        string
-	MongoURI    string
-	MongoDBName string
+	Port          string
+	MongoURI      string
+	MongoDBName   string
+	OpenAIAPIKey  string
+	OpenAIBaseURL string
+	OpenAIModel   string
 }
 
 // LoadConfig carga la configuración desde variables de entorno
@@ -22,9 +25,12 @@ func LoadConfig() *Config {
 	}
 
 	return &Config{
-		Port:        getEnv("PORT", "8080"),
-		MongoURI:    getEnv("MONGODB_URI", "mongodb://admin:admin123@localhost:27017"),
-		MongoDBName: getEnv("MONGODB_NAME", "tesis"),
+		Port:          getEnv("PORT", "8080"),
+		MongoURI:      getEnv("MONGODB_URI", "mongodb://admin:admin123@localhost:27017"),
+		MongoDBName:   getEnv("MONGODB_NAME", "tesis"),
+		OpenAIAPIKey:  getEnv("OPENAI_API_KEY", ""),
+		OpenAIBaseURL: getEnv("OPENAI_BASE_URL", "https://api.openai.com/v1"),
+		OpenAIModel:   getEnv("GPT_DEFAULT_MODEL", "gpt-4o-mini"),
 	}
 }
 

@@ -17,6 +17,7 @@ export default function Complete() {
   const { reset } = useStore();
   
   const surveyId = location.state?.surveyId;
+  const interpretation = location.state?.interpretation;
   const [emailSaved, setEmailSaved] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -79,6 +80,41 @@ export default function Complete() {
           <span>ID de registro: <code className="bg-gray-100 px-2 py-1 rounded text-blue-600 font-mono">{surveyId}</code></span>
         </div>
       </div>
+
+      {/* Interpretación del Test Caracterológico (si existe) */}
+      {interpretation && (
+        <div className="card animate-slide-up">
+          <div className="flex items-start gap-4 mb-6">
+            <div className="bg-gradient-to-br from-purple-600 to-indigo-600 p-3 rounded-xl flex-shrink-0">
+              <Sparkles className="w-6 h-6 text-white" />
+            </div>
+            <div className="flex-1">
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                Tu Perfil Caracterológico
+              </h2>
+              <p className="text-gray-600 text-sm">
+                Basado en el Test Caracterológico de Gaston Berger
+              </p>
+            </div>
+          </div>
+
+          <div className="prose prose-lg max-w-none">
+            <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-6 border-2 border-purple-100">
+              <div className="text-gray-700 leading-relaxed whitespace-pre-line">
+                {interpretation}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 p-4 bg-blue-50 rounded-lg border-2 border-blue-100">
+            <p className="text-sm text-blue-800 leading-relaxed">
+              <strong>Nota:</strong> Esta interpretación ha sido generada automáticamente por 
+              inteligencia artificial basándose en tus respuestas al Test Caracterológico. 
+              Es una guía orientativa para tu autoconocimiento y desarrollo personal.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Sección de email (solo si no se ha guardado) */}
       {!emailSaved && (

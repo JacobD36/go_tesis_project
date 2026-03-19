@@ -19,10 +19,11 @@ type UpdateTesisEmailRequest struct {
 
 // TesisResponse representa la respuesta de una tesis
 type TesisResponse struct {
-	UID       string                `json:"uid"`
-	User      domain.UserData       `json:"user"`
-	Data      []domain.QuestionData `json:"data"`
-	CreatedAt string                `json:"createdAt"`
+	UID            string                `json:"uid"`
+	User           domain.UserData       `json:"user"`
+	Data           []domain.QuestionData `json:"data"`
+	Interpretation string                `json:"interpretation,omitempty"`
+	CreatedAt      string                `json:"createdAt"`
 }
 
 // ErrorResponse representa una respuesta de error

@@ -67,6 +67,7 @@ export interface SaveResponse {
   uid: string;
   user: UserInfo;
   data: DataSend[];
+  interpretation?: string;
   createdAt: string;
 }
 

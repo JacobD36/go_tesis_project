@@ -13,6 +13,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"tesis_api/internal/adapters/handlers"
+	"tesis_api/internal/adapters/openai"
 	"tesis_api/internal/adapters/repositories"
 	"tesis_api/internal/core/services"
 	"tesis_api/internal/platform/config"
@@ -43,7 +44,12 @@ func main() {
 
 	// Inyección de dependencias (patrón de inversión de dependencias)
 	tesisRepository := repositories.NewMongoTesisRepository(mongoClient.DB)
-	tesisService := services.NewTesisService(tesisRepository)
+
+	// Crear servicio de interpretación de OpenAI
+	interpretationService := openai.NewOpenAIClient(cfg.OpenAIAPIKey, cfg.OpenAIBaseURL, cfg.OpenAIModel)
+
+	// Crear servicio de tesis con inyección de dependencias
+	tesisService := services.NewTesisService(tesisRepository, interpretationService)
 	tesisHandler := handlers.NewTesisHandler(tesisService)
 
 	// Configurar router Gin
