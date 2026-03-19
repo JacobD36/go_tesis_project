@@ -1,0 +1,66 @@
+# Ignorar archivos de Git
+.git
+.gitignore
+
+# Binarios y archivos compilados
+bin/
+dist/
+tmp/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Tests
+*.test
+*.out
+*_test.go
+
+# Dependencies
+vendor/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+build-errors.log
+
+# Documentación (no necesaria en imagen)
+*.md
+README.md
+HOT_RELOAD.md
+LICENSE
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+
+# Docker
+Dockerfile
+Dockerfile.dev
+docker-compose*.yml
+.dockerignore
+
+# Makefile (no necesario en runtime)
+Makefile
+
+# Datos temporales
+exported_data.csv
+*.csv
+
+# Air (solo para desarrollo)
+.air.toml
